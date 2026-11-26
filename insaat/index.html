@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rize Yapı — İnşaat, Mimari ve Taahhüt</title>
+    <style>
+      :root {
+        --koyu: #0f172a;
+        --koyu-2: #1e293b;
+        --acik: #f8fafc;
+        --kart: #ffffff;
+        --yazi: #0f172a;
+        --alt-yazi: #475569;
+        --vurgu: #d97706;
+        --vurgu-acik: #f59e0b;
+        --sinir: #e2e8f0;
+        --yesil: #15803d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--acik);
+        color: var(--yazi);
+        margin: 0;
+        line-height: 1.6;
+      }
+      header {
+        background: var(--koyu);
+        color: #fff;
+        padding: 16px 24px;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        border-bottom: 2px solid var(--vurgu);
+      }
+      .logo {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: var(--vurgu-acik);
+        letter-spacing: 0.5px;
+      }
+      nav {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      nav a {
+        color: #e2e8f0;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 0.94rem;
+        cursor: pointer;
+      }
+      nav a:hover {
+        color: var(--vurgu-acik);
+      }
+
+      section[id] {
+        scroll-margin-top: 82px;
+        border-radius: 14px;
+        transition: box-shadow 0.35s ease;
+      }
+      .bolum-vurgu {
+        box-shadow: 0 0 0 3px var(--vurgu-acik);
+      }
+
+      .hero {
+        background: linear-gradient(135deg, var(--koyu) 0%, var(--koyu-2) 100%);
+        color: #fff;
+        padding: 44px 20px;
+      }
+      .hero-ic {
+        max-width: 1020px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 24px;
+        align-items: center;
+      }
+      .hero h1 {
+        margin: 0 0 12px;
+        font-size: 2.05rem;
+        line-height: 1.2;
+      }
+      .hero p {
+        color: #cbd5e1;
+        margin: 0 0 18px;
+      }
+      .hero-butonlar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        background: var(--vurgu);
+        color: #fff;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 0.92rem;
+      }
+      .btn:hover {
+        background: var(--vurgu-acik);
+      }
+      .btn-acik {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
+      .btn-ikincil {
+        background: #334155;
+        color: #fff;
+      }
+      .hero-gorsel {
+        width: 100%;
+        height: 220px;
+        border-radius: 14px;
+        display: block;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      }
+
+      .container {
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 36px 20px;
+      }
+      .istatistik-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 14px;
+        margin-bottom: 36px;
+      }
+      .istat-kart {
+        background: var(--kart);
+        border: 1px solid var(--sinir);
+        border-radius: 12px;
+        padding: 18px;
+        text-align: center;
+      }
+      .istat-sayi {
+        font-size: 1.65rem;
+        font-weight: bold;
+        color: var(--vurgu);
+      }
+      .istat-baslik {
+        font-size: 0.9rem;
+        color: var(--alt-yazi);
+      }
+
+      h2 {
+        border-left: 4px solid var(--vurgu);
+        padding-left: 12px;
+        margin: 0 0 16px;
+        font-size: 1.35rem;
+      }
+
+      .filtre-bar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .filtre-btn {
+        background: var(--kart);
+        color: var(--yazi);
+        border: 1px solid var(--sinir);
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .filtre-btn.aktif {
+        background: var(--vurgu);
+        color: #fff;
+        border-color: var(--vurgu);
+      }
+
+      .proje-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        gap: 18px;
+        margin-bottom: 38px;
+      }
+      .proje-kart {
+        background: var(--kart);
+        border: 1px solid var(--sinir);
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      .proje-kart:hover {
+        transform: translateY(-4px);
+      }
+      .proje-gorsel {
+        width: 100%;
+        height: 145px;
+        display: block;
+      }
+      .proje-icerik {
+        padding: 16px;
+      }
+      .proje-icerik h3 {
+        margin: 0 0 6px;
+        font-size: 1.08rem;
+      }
+      .proje-icerik p {
+        margin: 0 0 10px;
+        color: var(--alt-yazi);
+        font-size: 0.92rem;
+      }
+      .etiket {
+        display: inline-block;
+        background: #fef3c7;
+        color: #b45309;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: bold;
+      }
+
+      .hesap-kutu {
+        background: var(--koyu);
+        color: #fff;
+        padding: 24px;
+        border-radius: 14px;
+        margin-bottom: 38px;
+      }
+      .hizli-alan {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .chip-btn {
+        background: var(--koyu-2);
+        color: #e2e8f0;
+        border: 1px solid #475569;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 0.84rem;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .chip-btn:hover {
+        border-color: var(--vurgu-acik);
+        color: var(--vurgu-acik);
+      }
+
+      .hesap-form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 12px;
+        align-items: end;
+      }
+      label {
+        display: block;
+        font-size: 0.88rem;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        font-size: 0.95rem;
+        font-family: inherit;
+      }
+      .hesap-kutu input,
+      .hesap-kutu select {
+        background: var(--koyu-2);
+        color: #fff;
+        border-color: #475569;
+      }
+      .hesap-ozet {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(148, 163, 184, 0.25);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px;
+      }
+      .ozet-kutu {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 12px 14px;
+        border-radius: 10px;
+      }
+      .ozet-kutu span {
+        display: block;
+        font-size: 0.82rem;
+        color: #cbd5e1;
+      }
+      .ozet-kutu strong {
+        font-size: 1.18rem;
+        color: var(--vurgu-acik);
+      }
+      .hesap-aksiyon {
+        margin-top: 14px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .surec-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+        margin-bottom: 38px;
+      }
+      .surec-adim {
+        background: var(--kart);
+        border: 1px solid var(--sinir);
+        border-top: 4px solid var(--vurgu);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .surec-adim strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 1rem;
+      }
+      .surec-adim p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--alt-yazi);
+      }
+
+      .iletisim-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 18px;
+      }
+      .kart {
+        background: var(--kart);
+        border: 1px solid var(--sinir);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .kart input,
+      .kart select,
+      .kart textarea {
+        margin-bottom: 10px;
+      }
+      #teklifMesaj {
+        margin-top: 10px;
+        font-weight: bold;
+        color: var(--yesil);
+      }
+
+      footer {
+        background: var(--koyu);
+        color: #94a3b8;
+        text-align: center;
+        padding: 22px 16px;
+        margin-top: 40px;
+        font-size: 0.9rem;
+      }
+
+      .modal-arka {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.7);
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 60;
+      }
+      .modal-kutu {
+        background: var(--kart);
+        color: var(--yazi);
+        max-width: 480px;
+        width: 100%;
+        padding: 22px;
+        border-radius: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">RİZE YAPI İNŞAAT</div>
+      <nav>
+        <a href="#projeler" onclick="bolumeGit(event, 'projeler')">Projeler</a>
+        <a href="#hesapla" onclick="bolumeGit(event, 'hesapla')"
+          >Maliyet Hesapla</a
+        >
+        <a href="#surec" onclick="bolumeGit(event, 'surec')">Çalışma Süreci</a>
+        <a href="#iletisim" onclick="bolumeGit(event, 'iletisim')"
+          >Teklif &amp; İletişim</a
+        >
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-ic">
+        <div>
+          <h1>Dayanıklı Yapılar, Modern Yaşam Alanları</h1>
+          <p>
+            Rize Yapı olarak konut, ticari yapı ve taahhüt projelerinde
+            mühendislik standartlarına uygun anahtar teslim çözümler sunuyoruz.
+          </p>
+          <div class="hero-butonlar">
+            <a href="#hesapla" onclick="bolumeGit(event, 'hesapla')" class="btn"
+              >Maliyet Hesapla</a
+            >
+            <a
+              href="#iletisim"
+              onclick="bolumeGit(event, 'iletisim')"
+              class="btn btn-acik"
+              >Teklif Al</a
+            >
+          </div>
+        </div>
+
+        <svg
+          class="hero-gorsel"
+          viewBox="0 0 420 220"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1d4ed8" />
+              <stop offset="100%" stop-color="#0f172a" />
+            </linearGradient>
+          </defs>
+          <rect width="420" height="220" fill="url(#skyGrad)" />
+          <circle cx="340" cy="48" r="24" fill="#fbbf24" opacity="0.9" />
+          <rect x="0" y="175" width="420" height="45" fill="#1e293b" />
+          <rect x="55" y="75" width="85" height="100" rx="4" fill="#f8fafc" />
+          <rect x="70" y="92" width="16" height="16" fill="#0284c7" />
+          <rect x="96" y="92" width="16" height="16" fill="#0284c7" />
+          <rect x="70" y="118" width="16" height="16" fill="#0284c7" />
+          <rect x="96" y="118" width="16" height="16" fill="#0284c7" />
+          <rect x="160" y="42" width="105" height="133" rx="4" fill="#e2e8f0" />
+          <rect x="176" y="60" width="18" height="18" fill="#d97706" />
+          <rect x="204" y="60" width="18" height="18" fill="#d97706" />
+          <rect x="232" y="60" width="18" height="18" fill="#d97706" />
+          <rect x="176" y="90" width="18" height="18" fill="#0f172a" />
+          <rect x="204" y="90" width="18" height="18" fill="#0f172a" />
+          <rect x="232" y="90" width="18" height="18" fill="#0f172a" />
+          <rect x="176" y="120" width="18" height="18" fill="#0f172a" />
+          <rect x="204" y="120" width="18" height="18" fill="#0f172a" />
+          <rect x="232" y="120" width="18" height="18" fill="#0f172a" />
+          <line
+            x1="315"
+            y1="24"
+            x2="315"
+            y2="175"
+            stroke="#f59e0b"
+            stroke-width="5"
+          />
+          <line
+            x1="270"
+            y1="32"
+            x2="365"
+            y2="32"
+            stroke="#f59e0b"
+            stroke-width="5"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <main class="container">
+      <div class="istatistik-grid">
+        <div class="istat-kart">
+          <div class="istat-sayi">12+ Yıl</div>
+          <div class="istat-baslik">Saha ve Taahhüt Tecrübesi</div>
+        </div>
+        <div class="istat-kart">
+          <div class="istat-sayi">38</div>
+          <div class="istat-baslik">Tamamlanan Proje</div>
+        </div>
+        <div class="istat-kart">
+          <div class="istat-sayi">145.000 m²</div>
+          <div class="istat-baslik">Uygulanan İnşaat Alanı</div>
+        </div>
+        <div class="istat-kart">
+          <div class="istat-sayi">%100</div>
+          <div class="istat-baslik">Yönetmelik Uygunluğu</div>
+        </div>
+      </div>
+
+      <section id="projeler">
+        <h2>Projelerimiz</h2>
+        <div class="filtre-bar">
+          <button
+            type="button"
+            class="filtre-btn aktif"
+            onclick="filtrele('hepsi', this)"
+          >
+            Tümü
+          </button>
+          <button
+            type="button"
+            class="filtre-btn"
+            onclick="filtrele('tamamlandi', this)"
+          >
+            Tamamlandı
+          </button>
+          <button
+            type="button"
+            class="filtre-btn"
+            onclick="filtrele('devam', this)"
+          >
+            Devam Ediyor
+          </button>
+        </div>
+
+        <div class="proje-grid">
+          <div
+            class="proje-kart"
+            data-durum="tamamlandi"
+            onclick="
+              projeAc(
+                'Fırtına Vadi Konakları',
+                'Tamamlandı • Rize',
+                '24 bağımsız daire, kapalı otopark ve peyzaj alanlarıyla teslim edilmiş konut projesi.',
+              )
+            "
+          >
+            <svg
+              class="proje-gorsel"
+              viewBox="0 0 320 150"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="320" height="150" fill="#0f766e" />
+              <polygon points="160,26 240,76 80,76" fill="#fbbf24" />
+              <rect x="95" y="76" width="130" height="54" fill="#f8fafc" />
+              <rect x="145" y="96" width="30" height="34" fill="#0f172a" />
+            </svg>
+            <div class="proje-icerik">
+              <h3>Fırtına Vadi Konakları</h3>
+              <p>Modern konut ve çevre düzenlemesi projesi.</p>
+              <span class="etiket">Tamamlandı</span>
+            </div>
+          </div>
+
+          <div
+            class="proje-kart"
+            data-durum="devam"
+            onclick="
+              projeAc(
+                'Rize Yapı Plaza',
+                'Devam Ediyor • Merkez',
+                'Ofis katları, mağaza cepheleri ve modern mekanik altyapıya sahip ticari yapı.',
+              )
+            "
+          >
+            <svg
+              class="proje-gorsel"
+              viewBox="0 0 320 150"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="320" height="150" fill="#1e3a8a" />
+              <rect x="105" y="24" width="110" height="106" fill="#e2e8f0" />
+              <rect x="120" y="38" width="22" height="22" fill="#d97706" />
+              <rect x="149" y="38" width="22" height="22" fill="#d97706" />
+              <rect x="178" y="38" width="22" height="22" fill="#d97706" />
+              <rect x="120" y="70" width="22" height="22" fill="#0f172a" />
+              <rect x="149" y="70" width="22" height="22" fill="#0f172a" />
+              <rect x="178" y="70" width="22" height="22" fill="#0f172a" />
+            </svg>
+            <div class="proje-icerik">
+              <h3>Rize Yapı Plaza</h3>
+              <p>Ofis ve ticari alanlardan oluşan merkez yapı.</p>
+              <span class="etiket">Devam Ediyor</span>
+            </div>
+          </div>
+
+          <div
+            class="proje-kart"
+            data-durum="tamamlandi"
+            onclick="
+              projeAc(
+                'Çamlık Evleri',
+                'Tamamlandı • Rize',
+                'Aile yaşamına uygun geniş metrekareli daireler ve sosyal alanlarla tamamlanan konut yerleşkesi.',
+              )
+            "
+          >
+            <svg
+              class="proje-gorsel"
+              viewBox="0 0 320 150"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="320" height="150" fill="#92400e" />
+              <rect x="85" y="45" width="65" height="85" fill="#fef3c7" />
+              <rect x="165" y="32" width="70" height="98" fill="#ffffff" />
+              <circle cx="275" cy="105" r="20" fill="#15803d" />
+            </svg>
+            <div class="proje-icerik">
+              <h3>Çamlık Evleri</h3>
+              <p>Aile yaşamına uygun yeni konut projesi.</p>
+              <span class="etiket">Tamamlandı</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="hesapla">
+        <h2>Tahmini İnşaat Maliyet Hesaplayıcı</h2>
+        <div class="hesap-kutu">
+          <div class="hizli-alan">
+            <button type="button" class="chip-btn" onclick="alanSec(100)">
+              100 m²
+            </button>
+            <button type="button" class="chip-btn" onclick="alanSec(150)">
+              150 m²
+            </button>
+            <button type="button" class="chip-btn" onclick="alanSec(250)">
+              250 m²
+            </button>
+            <button type="button" class="chip-btn" onclick="alanSec(500)">
+              500 m²
+            </button>
+          </div>
+
+          <div class="hesap-form">
+            <div>
+              <label for="alan">Alan (m²)</label>
+              <input
+                type="number"
+                id="alan"
+                value="120"
+                min="1"
+                oninput="hesapla()"
+              />
+            </div>
+            <div>
+              <label for="tip">Yapı Tipi</label>
+              <select id="tip" onchange="hesapla()">
+                <option value="22000">Konut (22.000 ₺/m²)</option>
+                <option value="26000">Ticari (26.000 ₺/m²)</option>
+                <option value="30000">Villa (30.000 ₺/m²)</option>
+              </select>
+            </div>
+            <div>
+              <label for="kalite">Uygulama Sınıfı</label>
+              <select id="kalite" onchange="hesapla()">
+                <option value="1">Standart (1.0x)</option>
+                <option value="1.2">Premium Malzeme (1.2x)</option>
+              </select>
+            </div>
+            <div>
+              <label for="taksit">Ödeme Planı</label>
+              <select id="taksit" onchange="hesapla()">
+                <option value="1">Peşin / Tek Sefer</option>
+                <option value="12">12 Ay Taksit</option>
+                <option value="24">24 Ay Taksit</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="hesap-ozet">
+            <div class="ozet-kutu">
+              <span>Tahmini Toplam Tutar</span>
+              <strong id="sonuc">2.640.000 ₺</strong>
+            </div>
+            <div class="ozet-kutu">
+              <span>Peşinat Önerisi (%30)</span>
+              <strong id="pesinatSonuc">792.000 ₺</strong>
+            </div>
+            <div class="ozet-kutu">
+              <span>Aylık Taksit Tutarı</span>
+              <strong id="taksitSonuc">Peşin Seçili</strong>
+            </div>
+          </div>
+
+          <div class="hesap-aksiyon">
+            <button type="button" class="btn" onclick="hesapla()">
+              Hesabı Güncelle
+            </button>
+            <button
+              type="button"
+              class="btn btn-ikincil"
+              onclick="hesapSifirla()"
+            >
+              Varsayılana Dön
+            </button>
+            <button type="button" class="btn btn-acik" onclick="teklifeAktar()">
+              Bu Tutarı Teklife Aktar
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="surec">
+        <h2>Çalışma Sürecimiz</h2>
+        <div class="surec-grid">
+          <div class="surec-adim">
+            <strong>1. Yerinde Keşif</strong>
+            <p>
+              Parsel ve zemin koşulları yerinde incelenir, ihtiyaç analizi
+              yapılır.
+            </p>
+          </div>
+          <div class="surec-adim">
+            <strong>2. Proje &amp; Metraj</strong>
+            <p>
+              Mimari, statik ve mekanik detaylara göre şeffaf metraj çıkarılır.
+            </p>
+          </div>
+          <div class="surec-adim">
+            <strong>3. Saha Uygulaması</strong>
+            <p>
+              Deneyimli şantiye ekibiyle iş programına uygun imalat yürütülür.
+            </p>
+          </div>
+          <div class="surec-adim">
+            <strong>4. Anahtar Teslim</strong>
+            <p>Kalite kontrolleri tamamlanarak yapı eksiksiz teslim edilir.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="iletisim">
+        <h2>Teklif &amp; İletişim</h2>
+        <div class="iletisim-grid">
+          <div class="kart">
+            <h3 style="margin-top: 0">İletişim Bilgileri</h3>
+            <p><strong>Firma:</strong> Rize Yapı İnşaat</p>
+            <p><strong>Adres:</strong> Merkez / Rize</p>
+            <p><strong>Telefon:</strong> +90 (464) 000 00 00</p>
+            <p><strong>E-posta:</strong> info@rizeyapi-ornek.com</p>
+          </div>
+
+          <div class="kart">
+            <h3 style="margin-top: 0">Hızlı Teklif İste</h3>
+            <form onsubmit="teklifGonder(event)">
+              <input
+                type="text"
+                id="musteriAd"
+                placeholder="Adınız Soyadınız"
+                required
+              />
+              <input
+                type="text"
+                id="musteriTel"
+                placeholder="Telefon veya E-posta"
+                required
+              />
+              <textarea
+                rows="3"
+                id="musteriNot"
+                placeholder="Proje veya keşif notu..."
+              ></textarea>
+              <button type="submit" class="btn">Teklif Talebi Gönder</button>
+            </form>
+            <p id="teklifMesaj"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2026 Rize Yapı İnşaat — Örnek Web Sitesi Çalışması</footer>
+
+    <div class="modal-arka" id="projeModal" onclick="modalDisTikla(event)">
+      <div class="modal-kutu">
+        <h3 id="mBaslik" style="margin-top: 0; color: var(--vurgu)"></h3>
+        <p
+          id="mAlt"
+          style="font-size: 0.88rem; color: var(--alt-yazi); font-weight: bold"
+        ></p>
+        <p id="mAciklama"></p>
+        <button type="button" class="btn" onclick="projeKapat()">Kapat</button>
+      </div>
+    </div>
+
+    <script>
+      function bolumeGit(e, id) {
+        e.preventDefault();
+        const hedef = document.getElementById(id);
+        if (!hedef) return;
+        hedef.scrollIntoView({ behavior: "smooth", block: "start" });
+        hedef.classList.add("bolum-vurgu");
+        setTimeout(() => hedef.classList.remove("bolum-vurgu"), 900);
+      }
+
+      function formatTL(sayi) {
+        return Math.round(sayi).toLocaleString("tr-TR") + " ₺";
+      }
+
+      function hesapla() {
+        const alanEl = document.getElementById("alan");
+        const tipEl = document.getElementById("tip");
+        const kaliteEl = document.getElementById("kalite");
+        const taksitEl = document.getElementById("taksit");
+
+        const alan = Math.max(0, parseFloat(alanEl.value) || 0);
+        const birim = parseFloat(tipEl.value) || 0;
+        const carpan = parseFloat(kaliteEl.value) || 1;
+        const aySayisi = parseInt(taksitEl.value, 10) || 1;
+
+        const toplam = Math.round(alan * birim * carpan);
+        const pesinat = Math.round(toplam * 0.3);
+        const kalan = Math.max(0, toplam - pesinat);
+
+        document.getElementById("sonuc").textContent = formatTL(toplam);
+        document.getElementById("pesinatSonuc").textContent = formatTL(pesinat);
+
+        if (aySayisi > 1) {
+          const aylik = Math.round(kalan / aySayisi);
+          document.getElementById("taksitSonuc").textContent =
+            formatTL(aylik) + " / ay (" + aySayisi + " ay)";
+        } else {
+          document.getElementById("taksitSonuc").textContent = "Peşin Seçili";
+        }
+      }
+
+      function alanSec(deger) {
+        document.getElementById("alan").value = deger;
+        hesapla();
+      }
+
+      function hesapSifirla() {
+        document.getElementById("alan").value = 120;
+        document.getElementById("tip").value = "22000";
+        document.getElementById("kalite").value = "1";
+        document.getElementById("taksit").value = "1";
+        hesapla();
+      }
+
+      function teklifeAktar() {
+        const alan = document.getElementById("alan").value;
+        const tipMetni = document.getElementById("tip").selectedOptions[0].text;
+        const toplamMetni = document.getElementById("sonuc").textContent;
+        document.getElementById("musteriNot").value =
+          alan + " m², " + tipMetni + " için tahmini tutar: " + toplamMetni;
+        bolumeGit({ preventDefault: () => {} }, "iletisim");
+      }
+
+      function filtrele(durum, btn) {
+        document
+          .querySelectorAll(".filtre-btn")
+          .forEach((b) => b.classList.remove("aktif"));
+        btn.classList.add("aktif");
+
+        document.querySelectorAll(".proje-kart").forEach((kart) => {
+          const kartDurum = kart.getAttribute("data-durum");
+          kart.style.display =
+            durum === "hepsi" || kartDurum === durum ? "block" : "none";
+        });
+      }
+
+      function projeAc(baslik, alt, aciklama) {
+        document.getElementById("mBaslik").textContent = baslik;
+        document.getElementById("mAlt").textContent = alt;
+        document.getElementById("mAciklama").textContent = aciklama;
+        document.getElementById("projeModal").style.display = "flex";
+      }
+
+      function projeKapat() {
+        document.getElementById("projeModal").style.display = "none";
+      }
+
+      function modalDisTikla(e) {
+        if (e.target.id === "projeModal") projeKapat();
+      }
+
+      function teklifGonder(e) {
+        e.preventDefault();
+        const ad = document.getElementById("musteriAd").value;
+        document.getElementById("teklifMesaj").textContent =
+          "Teşekkürler " +
+          ad +
+          ", Rize Yapı keşif ekibi için talebiniz alındı.";
+        e.target.reset();
+      }
+
+      hesapla();
+    </script>
+  </body>
+</html>

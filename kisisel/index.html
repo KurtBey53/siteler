@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arda Çepni — Kişisel Web Sitesi</title>
+    <style>
+      :root {
+        --bg: #0b1120;
+        --kutu: #111827;
+        --kart: #1e293b;
+        --yazi: #f8fafc;
+        --alt-yazi: #cbd5e1;
+        --renk: #38bdf8;
+        --renk-2: #818cf8;
+        --sinir: rgba(148, 163, 184, 0.18);
+      }
+      .acik-tema {
+        --bg: #f1f5f9;
+        --kutu: #ffffff;
+        --kart: #f8fafc;
+        --yazi: #0f172a;
+        --alt-yazi: #475569;
+        --renk: #0284c7;
+        --renk-2: #4f46e5;
+        --sinir: rgba(15, 23, 42, 0.12);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        color: var(--yazi);
+        margin: 0;
+        padding: 28px 14px;
+        line-height: 1.6;
+        transition: 0.25s ease;
+      }
+      .kutu {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--kutu);
+        padding: 28px;
+        border-radius: 18px;
+        border: 1px solid var(--sinir);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+      }
+      .hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 18px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--sinir);
+      }
+      .profil-sol {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .avatar-kutu {
+        width: 82px;
+        height: 82px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid var(--renk);
+        background: var(--kart);
+        flex-shrink: 0;
+      }
+      .rozet-satir {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .rozet {
+        font-size: 0.78rem;
+        font-weight: bold;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--kart);
+        color: var(--renk);
+        border: 1px solid var(--sinir);
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.7rem;
+        color: var(--renk);
+      }
+      h2 {
+        color: var(--renk);
+        font-size: 1.2rem;
+        margin: 28px 0 14px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--sinir);
+      }
+      p {
+        color: var(--alt-yazi);
+        margin: 0 0 10px;
+      }
+
+      button {
+        background: var(--renk);
+        color: #fff;
+        border: none;
+        padding: 9px 15px;
+        border-radius: 9px;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+      button:hover {
+        opacity: 0.92;
+      }
+      .btn-ikincil {
+        background: var(--kart);
+        color: var(--yazi);
+        border: 1px solid var(--sinir);
+      }
+
+      .yetenekler {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .etiket {
+        background: var(--kart);
+        color: var(--yazi);
+        border: 1px solid var(--sinir);
+        padding: 7px 13px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: bold;
+      }
+
+      .filtre-bar {
+        margin-bottom: 14px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .filtre-btn {
+        background: var(--kart);
+        color: var(--yazi);
+        border: 1px solid var(--sinir);
+      }
+      .filtre-btn.aktif {
+        background: var(--renk);
+        color: #fff;
+        border-color: var(--renk);
+      }
+
+      .proje-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+      }
+      .proje-kart {
+        background: var(--kart);
+        border: 1px solid var(--sinir);
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      .proje-kart:hover {
+        transform: translateY(-3px);
+      }
+      .proje-gorsel {
+        width: 100%;
+        height: 115px;
+        display: block;
+      }
+      .proje-icerik {
+        padding: 14px;
+      }
+      .proje-icerik strong {
+        display: block;
+        font-size: 1rem;
+        margin-bottom: 5px;
+      }
+
+      .gecmis-liste {
+        display: grid;
+        gap: 10px;
+      }
+      .gecmis-item {
+        background: var(--kart);
+        border: 1px solid var(--sinir);
+        border-left: 4px solid var(--renk-2);
+        padding: 12px 14px;
+        border-radius: 8px;
+      }
+
+      .iletisim-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        border: 1px solid var(--sinir);
+        background: var(--kart);
+        color: var(--yazi);
+        font-family: inherit;
+      }
+      #mesaj {
+        margin-top: 10px;
+        color: #22c55e;
+        font-weight: bold;
+      }
+
+      /* Modal */
+      .modal-arka {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 50;
+      }
+      .modal-kutu {
+        max-width: 460px;
+        width: 100%;
+        background: var(--kutu);
+        border: 1px solid var(--sinir);
+        border-radius: 14px;
+        padding: 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="kutu">
+      <div class="hero">
+        <div class="profil-sol">
+          <div class="avatar-kutu">
+            <svg
+              viewBox="0 0 100 100"
+              width="82"
+              height="82"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="100" height="100" fill="#1e293b" />
+              <circle cx="50" cy="38" r="18" fill="#38bdf8" />
+              <path d="M20 88 C20 66, 80 66, 80 88" fill="#818cf8" />
+            </svg>
+          </div>
+          <div>
+            <h1>Arda Çepni</h1>
+            <p style="margin: 2px 0 0">
+              Bilgisayar Mühendisliği Öğrencisi • Web &amp; Yazılım
+            </p>
+            <div class="rozet-satir">
+              <span class="rozet">Web Geliştirme</span>
+              <span class="rozet">C# / .NET</span>
+              <span class="rozet">Açık Kaynak</span>
+            </div>
+          </div>
+        </div>
+        <button onclick="temaDegistir()" id="temaBtn">☀️ Aydınlık Mod</button>
+      </div>
+
+      <h2>Hakkımda</h2>
+      <p>
+        Merhaba, ben Arda Çepni. Web arayüzleri, nesne yönelimli programlama ve
+        pratik yazılım çözümleri üzerinde çalışıyor; öğrendiğim teknolojileri
+        küçük ve işlevsel projelere dönüştürüyorum.
+      </p>
+
+      <h2>Yetenekler</h2>
+      <div class="yetenekler">
+        <span class="etiket">HTML5 &amp; CSS3</span>
+        <span class="etiket">JavaScript</span>
+        <span class="etiket">C# / .NET</span>
+        <span class="etiket">SQL</span>
+        <span class="etiket">Git &amp; GitHub</span>
+      </div>
+
+      <h2>Projelerim</h2>
+      <div class="filtre-bar">
+        <button class="filtre-btn aktif" onclick="filtrele('hepsi', this)">
+          Tümü
+        </button>
+        <button class="filtre-btn" onclick="filtrele('web', this)">
+          Web Projeleri
+        </button>
+        <button class="filtre-btn" onclick="filtrele('yazilim', this)">
+          C# / Yazılım
+        </button>
+      </div>
+
+      <div class="proje-grid">
+        <div
+          class="proje-kart"
+          data-tur="web"
+          onclick="
+            detayAc(
+              'Kişisel Portfolyo Web Sitesi',
+              'HTML, CSS ve JavaScript ile hazırlanmış; tema değiştirme, kategori filtreleme ve etkileşimli modallar içeren kişisel sayfa.',
+            )
+          "
+        >
+          <svg
+            class="proje-gorsel"
+            viewBox="0 0 300 120"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0284c7" />
+                <stop offset="100%" stop-color="#4f46e5" />
+              </linearGradient>
+            </defs>
+            <rect width="300" height="120" fill="url(#g1)" />
+            <circle cx="245" cy="30" r="28" fill="rgba(255,255,255,0.16)" />
+            <text
+              x="18"
+              y="68"
+              fill="#ffffff"
+              font-family="Arial, sans-serif"
+              font-size="18"
+              font-weight="bold"
+            >
+              PORTFOLYO UI
+            </text>
+          </svg>
+          <div class="proje-icerik">
+            <strong>Kişisel Portfolyo Web Sitesi</strong>
+            <p style="font-size: 0.88rem">Detay görmek için tıkla.</p>
+          </div>
+        </div>
+
+        <div
+          class="proje-kart"
+          data-tur="web"
+          onclick="
+            detayAc(
+              'Rize Yapı İnşaat Web Sitesi',
+              'Kurumsal tanıtım bölümleri, proje kartları ve metrekareye göre anlık tahmini maliyet hesaplayan web uygulaması.',
+            )
+          "
+        >
+          <svg
+            class="proje-gorsel"
+            viewBox="0 0 300 120"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#d97706" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+            </defs>
+            <rect width="300" height="120" fill="url(#g2)" />
+            <rect
+              x="215"
+              y="34"
+              width="24"
+              height="64"
+              fill="rgba(255,255,255,0.22)"
+            />
+            <rect
+              x="245"
+              y="20"
+              width="28"
+              height="78"
+              fill="rgba(255,255,255,0.32)"
+            />
+            <text
+              x="18"
+              y="68"
+              fill="#ffffff"
+              font-family="Arial, sans-serif"
+              font-size="18"
+              font-weight="bold"
+            >
+              RİZE YAPI WEB
+            </text>
+          </svg>
+          <div class="proje-icerik">
+            <strong>Rize Yapı İnşaat Web Sitesi</strong>
+            <p style="font-size: 0.88rem">Detay görmek için tıkla.</p>
+          </div>
+        </div>
+
+        <div
+          class="proje-kart"
+          data-tur="yazilim"
+          onclick="
+            detayAc(
+              'C# & .NET Yönetim Uygulaması',
+              'Nesne yönelimli programlama (OOP) yapıları, veri modelleri ve modüler iş akışlarıyla geliştirilmiş uygulama.',
+            )
+          "
+        >
+          <svg
+            class="proje-gorsel"
+            viewBox="0 0 300 120"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0f766e" />
+                <stop offset="100%" stop-color="#1d4ed8" />
+              </linearGradient>
+            </defs>
+            <rect width="300" height="120" fill="url(#g3)" />
+            <polygon
+              points="245,22 275,60 245,98 215,60"
+              fill="rgba(255,255,255,0.18)"
+            />
+            <text
+              x="18"
+              y="68"
+              fill="#ffffff"
+              font-family="Arial, sans-serif"
+              font-size="18"
+              font-weight="bold"
+            >
+              .NET &amp; OOP
+            </text>
+          </svg>
+          <div class="proje-icerik">
+            <strong>C# &amp; .NET Yönetim Uygulaması</strong>
+            <p style="font-size: 0.88rem">Detay görmek için tıkla.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2>Eğitim &amp; Çalışmalar</h2>
+      <div class="gecmis-liste">
+        <div class="gecmis-item">
+          <strong>Bilgisayar Mühendisliği Lisans Eğitimi</strong>
+          <p style="margin: 2px 0 0; font-size: 0.9rem">
+            Algoritmalar, veri yapıları, veritabanı sistemleri ve web
+            teknolojileri üzerine ders ve proje çalışmaları.
+          </p>
+        </div>
+        <div class="gecmis-item">
+          <strong>Uygulamalı Web &amp; Yazılım Projeleri</strong>
+          <p style="margin: 2px 0 0; font-size: 0.9rem">
+            Kişisel portfolyo, kurumsal site arayüzleri ve C# tabanlı
+            uygulamalar.
+          </p>
+        </div>
+      </div>
+
+      <h2>İletişim</h2>
+      <div class="iletisim-bar">
+        <span
+          >E-posta:
+          <strong id="epostaMetni">arda.cepni@ornekmail.com</strong></span
+        >
+        <button type="button" class="btn-ikincil" onclick="epostaKopyala()">
+          E-postayı Kopyala
+        </button>
+      </div>
+
+      <form onsubmit="formGonder(event)">
+        <input type="text" id="gonderenAd" placeholder="Adınız" required />
+        <textarea
+          rows="3"
+          id="gonderenMesaj"
+          placeholder="Mesajınızı yazın..."
+          required
+        ></textarea>
+        <button type="submit">Mesaj Gönder</button>
+      </form>
+      <p id="mesaj"></p>
+    </div>
+
+    <div class="modal-arka" id="projeModal" onclick="modalDisTikla(event)">
+      <div class="modal-kutu">
+        <h3 id="modalBaslik" style="margin-top: 0; color: var(--renk)"></h3>
+        <p id="modalAciklama"></p>
+        <button type="button" onclick="detayKapat()">Kapat</button>
+      </div>
+    </div>
+
+    <script>
+      function temaDegistir() {
+        document.body.classList.toggle("acik-tema");
+        const btn = document.getElementById("temaBtn");
+        btn.textContent = document.body.classList.contains("acik-tema")
+          ? "🌙 Karanlık Mod"
+          : "☀️ Aydınlık Mod";
+      }
+
+      function filtrele(tur, tiklananBtn) {
+        document
+          .querySelectorAll(".filtre-btn")
+          .forEach((b) => b.classList.remove("aktif"));
+        tiklananBtn.classList.add("aktif");
+
+        document.querySelectorAll(".proje-kart").forEach((kart) => {
+          const kartTur = kart.getAttribute("data-tur");
+          kart.style.display =
+            tur === "hepsi" || kartTur === tur ? "block" : "none";
+        });
+      }
+
+      function detayAc(baslik, aciklama) {
+        document.getElementById("modalBaslik").textContent = baslik;
+        document.getElementById("modalAciklama").textContent = aciklama;
+        document.getElementById("projeModal").style.display = "flex";
+      }
+
+      function detayKapat() {
+        document.getElementById("projeModal").style.display = "none";
+      }
+
+      function modalDisTikla(e) {
+        if (e.target.id === "projeModal") detayKapat();
+      }
+
+      function epostaKopyala() {
+        const mail = document.getElementById("epostaMetni").textContent;
+        navigator.clipboard
+          .writeText(mail)
+          .then(() => {
+            document.getElementById("mesaj").textContent =
+              "E-posta adresi kopyalandı: " + mail;
+          })
+          .catch(() => {
+            document.getElementById("mesaj").textContent = "E-posta: " + mail;
+          });
+      }
+
+      function formGonder(e) {
+        e.preventDefault();
+        const ad = document.getElementById("gonderenAd").value;
+        document.getElementById("mesaj").textContent =
+          "Teşekkürler " + ad + ", mesajın Arda Çepni'ye iletildi!";
+        e.target.reset();
+      }
+    </script>
+  </body>
+</html>
